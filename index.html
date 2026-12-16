@@ -99,7 +99,7 @@ const GY=META.gy||CY, GD=META.gdesde||'enero', GH=META.ghasta||CM;
 const GR=GH?`de ${GD} a ${GH} ${GY}`:`${GY}`;
 const SAL=CM?`A ${CM} ${CY}`:'';
 const FOOT_VAC=`Saldo de Vacaciones${CM?` a ${CM} ${CY}`:''} - Vacaciones gozadas ${GR}`;
-const FOOT_AHO=`<div class="contact"><p>Contáctanos por WhatsApp al <b>962 387 895</b>, <b>986 411 537</b> o <b>914 068 244</b>, o acércate a la oficina de Gestión de Personas, de lunes a viernes, de 8:00 a. m. a 5:30 p. m., si deseas:</p><ol><li>Incrementar tu Ahorro Compartido, siempre que cumplas con los requisitos.</li><li>Consultar el monto acumulado de tu Ahorro Compartido a la fecha.</li></ol></div>`;
+const FOOT_AHO=`<div class="contact"><p>Contáctanos por WhatsApp al <b>962 387 895</b>, <b>986 411 537</b> o <b>914 068 244</b>, o acércate a la oficina de Gestión de Personas, de lunes a viernes, de 8:00 a. m. a 5:30 p. m., si deseas:</p><ol><li>Registrarte o incrementar tu Ahorro Compartido, siempre que cumplas con los requisitos.</li><li>Consultar el monto acumulado de tu Ahorro Compartido a la fecha.</li></ol></div>`;
 function setFoot(){if(view==='vac')$('foot').textContent=FOOT_VAC;else $('foot').innerHTML=FOOT_AHO}
 setFoot();
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));

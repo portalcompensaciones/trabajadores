@@ -92,10 +92,13 @@ const cap=s=>String(s).toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase());
 const n0=v=>Math.round(Number(v)||0).toLocaleString('es-PE');
 const RG={'NO':['b-NO','Sin alerta de vencimiento'],'PROX A VENCER':['b-PROX','Próximas a vencer'],'VENCIDAS':['b-VENC','Vencidas']};
 let view='vac',cur=null;
-const GR=META.gdesde?`de ${META.gdesde} a ${META.ghasta} ${META.gy}`:`${META.gy}`;
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const fc=(META.corte||META.saldo).split('/');
-const FOOT_VAC=`Saldo de Vacaciones a ${MES[+fc[1]-1]} ${fc[2]} - Vacaciones gozadas ${GR}`;
+const fc=String(META.corte||META.saldo||'').split('/');
+const CM=fc.length===3?MES[+fc[1]-1]:'', CY=fc.length===3?+fc[2]:new Date().getFullYear();
+const GY=META.gy||CY, GD=META.gdesde||'enero', GH=META.ghasta||CM;
+const GR=GH?`de ${GD} a ${GH} ${GY}`:`${GY}`;
+const SAL=CM?`A ${CM} ${CY}`:'';
+const FOOT_VAC=`Saldo de Vacaciones${CM?` a ${CM} ${CY}`:''} - Vacaciones gozadas ${GR}`;
 const FOOT_AHO=`<div class="contact"><p>Contáctanos por WhatsApp al <b>962 387 895</b>, <b>986 411 537</b> o <b>914 068 244</b>, o acércate a la oficina de Gestión de Personas, de lunes a viernes, de 8:00 a. m. a 5:30 p. m., si deseas:</p><ol><li>Incrementar tu Ahorro Compartido, siempre que cumplas con los requisitos.</li><li>Consultar el monto acumulado de tu Ahorro Compartido a la fecha.</li></ol></div>`;
 function setFoot(){if(view==='vac')$('foot').textContent=FOOT_VAC;else $('foot').innerHTML=FOOT_AHO}
 setFoot();
@@ -127,18 +130,18 @@ function vac(e){
   return head(e,`<span class="badge ${rg[0]}">${rg[1]}</span>`)+`
   <div class="cards">
    <div class="card main"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffda05" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg>
-     <div><div class="lbl">Saldo total de vacaciones</div><div class="val">${n0(tot)}<small>días</small></div><div class="sub">Al ${META.saldo}</div></div></div>
+     <div><div class="lbl">Saldo total de vacaciones</div><div class="val">${n0(tot)}<small>días</small></div><div class="sub">${SAL}</div></div></div>
    <div class="card">${ICAL}M12 13v5M9.5 15.5h5"/></svg><div><div class="lbl">Días pendientes</div><div class="val">${n0(e.pe)}<small>días</small></div><div class="sub">Periodos ya cumplidos</div></div></div>
    <div class="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/></svg><div><div class="lbl">Días truncos</div><div class="val">${n0(e.tr)}<small>días</small></div><div class="sub">Periodo en curso</div></div></div>
-   <div class="card">${ICAL}M8.5 15l2.5 2.5 4.5-4.5"/></svg><div><div class="lbl">Días gozados ${META.gy}</div><div class="val">${n0(goz)}<small>días</small></div><div class="sub">${(s=>s.charAt(0).toUpperCase()+s.slice(1))(GR.replace(/ \d{4}$/,""))}</div></div></div>
+   <div class="card">${ICAL}M8.5 15l2.5 2.5 4.5-4.5"/></svg><div><div class="lbl">Días gozados ${GY}</div><div class="val">${n0(goz)}<small>días</small></div><div class="sub">${(s=>s.charAt(0).toUpperCase()+s.slice(1))(GR.replace(/ \d{4}$/,""))}</div></div></div>
   </div>${alert}
   <div class="grid2">
    <div class="panel"><h3>Detalle por periodo</h3>
     <table><tr><th>Periodo</th><th>Situación</th><th>Días</th></tr>
     ${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${n0(r[2])}</td></tr>`).join('')}
     <tr class="tot"><td>Total</td><td></td><td>${n0(tot)}</td></tr></table>
-    <h3 style="margin-top:16px">Vacaciones gozadas en ${META.gy}</h3>
-    ${e.gz.length?`<table><tr><th>Desde</th><th>Hasta</th><th>Días</th></tr>${e.gz.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td>${n0(g[2])}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td></td><td>${n0(goz)}</td></tr></table>`:'<div class="sub" style="color:var(--mut)">No registra vacaciones gozadas en ${META.gy}.</div>'}
+    <h3 style="margin-top:16px">Vacaciones gozadas en ${GY}</h3>
+    ${e.gz.length?`<table><tr><th>Desde</th><th>Hasta</th><th>Días</th></tr>${e.gz.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td>${n0(g[2])}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td></td><td>${n0(goz)}</td></tr></table>`:`<div class="sub" style="color:var(--mut)">No registra vacaciones gozadas en ${GY}.</div>`}
    </div>
    <div class="panel"><h3>Mis datos</h3>
     <div class="info"><b>Fecha de ingreso</b><span>${esc(e.i)}</span></div>

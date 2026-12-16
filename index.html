@@ -53,7 +53,7 @@ tr.tot td{background:var(--soft);font-weight:800}
 .bar div{height:100%;background:var(--yel);border-right:3px solid var(--ink);border-radius:11px 0 0 11px;min-width:0}
 .legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
 .foot{color:var(--mut);font-size:12px;margin-top:14px}
-.contact{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:10px;padding:12px 16px;color:var(--ink);font-size:14px;line-height:1.5}.contact p{margin:0 0 6px}.contact ol{margin:0;padding-left:22px}
+.contact{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:10px;padding:12px 16px;color:var(--ink);font-size:14px;line-height:1.5}.contact p{margin:0 0 6px}.contact ol,.contact ul{margin:0;padding-left:22px}.contact li{margin:3px 0}.guia{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--ink);background:var(--yel);padding:2px 10px;border-radius:6px;text-decoration:none;white-space:nowrap}.guia:hover{background:#ffe54d;text-decoration:underline}
 @media(max-width:860px){.wrap{flex-direction:column}aside{width:auto;display:flex;padding:0}aside .nt,aside .tip{display:none}.nav{justify-content:center;border-left:0;border-bottom:4px solid transparent}.nav.on{border-bottom-color:var(--yel)}
 .cards,.cards.c3{grid-template-columns:1fr 1fr}.card.main{grid-column:1/-1}.grid2{grid-template-columns:1fr}header{padding:10px 14px}.brand span,.htitle{display:none}main{padding:14px}}
 </style>
@@ -98,9 +98,9 @@ const CM=fc.length===3?MES[+fc[1]-1]:'', CY=fc.length===3?+fc[2]:new Date().getF
 const GY=META.gy||CY, GD=META.gdesde||'enero', GH=META.ghasta||CM;
 const GR=GH?`de ${GD} a ${GH} ${GY}`:`${GY}`;
 const SAL=CM?`A ${CM} ${CY}`:'';
-const FOOT_VAC=`Saldo de Vacaciones${CM?` a ${CM} ${CY}`:''} - Vacaciones gozadas ${GR}`;
+const FOOT_VAC=`<div class="contact"><p><b>Si deseas solicitar vacaciones, sigue estos pasos:</b></p><ul><li>Para empleados: sigue esta guía <a class="guia" href="guia-registro-vacaciones.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>Guía Registro Vacaciones</a></li><li>Para obreros: coordinar con su Jefe Directo.</li></ul></div>`;
 const FOOT_AHO=`<div class="contact"><p>Contáctanos por WhatsApp al <b>962 387 895</b>, <b>986 411 537</b> o <b>914 068 244</b>, o acércate a la oficina de Gestión de Personas, de lunes a viernes, de 8:00 a. m. a 5:30 p. m., si deseas:</p><ol><li>Registrarte o incrementar tu Ahorro Compartido, siempre que cumplas con los requisitos.</li><li>Consultar el monto acumulado de tu Ahorro Compartido a la fecha.</li></ol></div>`;
-function setFoot(){if(view==='vac')$('foot').textContent=FOOT_VAC;else $('foot').innerHTML=FOOT_AHO}
+function setFoot(){$('foot').innerHTML=view==='vac'?FOOT_VAC:FOOT_AHO}
 setFoot();
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');

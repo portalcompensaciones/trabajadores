@@ -3,134 +3,182 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portal del Colaborador · Mis Vacaciones</title>
+<title>Portal del Colaborador · Tecnofil</title>
 <style>
-:root{--navy:#1d1d1b;--navy2:#2e2e2b;--yel:#ffda05;--bg:#f5f4ef;--card:#fff;--line:#e4e1d6;--txt:#1d1d1b;--mut:#6b6a63;--soft:#fff4bf;--red:#c0392b;--amber:#d68910;--green:#1e8449}
-*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--txt)}
-header{background:var(--yel);color:var(--navy);border-bottom:4px solid var(--navy);display:flex;align-items:center;justify-content:space-between;padding:14px 28px}
-.brand{display:flex;align-items:center;gap:18px;font-size:22px}
-.brand b{font-weight:800;letter-spacing:.5px}.brand img{height:46px;display:block}.brand span{border-left:2px solid var(--navy);padding-left:18px;font-weight:300}
-.hright{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
-.wrap{display:flex;min-height:calc(100vh - 60px)}
-aside{width:170px;background:linear-gradient(180deg,var(--yel) 0,var(--yel) 230px,var(--navy) 230px);padding:24px 16px;color:#fff;flex-shrink:0}
-aside .tip{margin-top:70px;font-size:14px;line-height:1.4}
+:root{--ink:#1d1d1b;--yel:#ffda05;--bg:#f5f4ef;--card:#fff;--line:#e4e1d6;--mut:#6b6a63;--soft:#fff4bf;--red:#c0392b;--amber:#b9770e;--green:#1e8449}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--yel);display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:4px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:18px;font-size:22px}.brand img{height:46px;display:block}
+.brand span{border-left:2px solid var(--ink);padding-left:18px;font-weight:300}
+.htitle{font-size:20px;font-weight:700}
+.wrap{display:flex;min-height:calc(100vh - 74px)}
+aside{width:220px;background:var(--ink);color:#fff;flex-shrink:0;padding:18px 0}
+aside .nt{font-size:12px;color:#bdbbb2;padding:0 20px 8px;text-transform:none}
+.nav{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:#fff;font:600 15px "Segoe UI",Arial,sans-serif;padding:14px 20px;cursor:pointer;text-align:left;border-left:5px solid transparent}
+.nav:hover{background:#2c2c29}.nav.on{background:#2c2c29;border-left-color:var(--yel);color:var(--yel)}
+.nav svg{flex-shrink:0}
+aside .tip{margin:28px 20px 0;font-size:13px;line-height:1.45;color:#d8d6cc;border-top:1px solid #3a3a36;padding-top:16px}
 main{flex:1;padding:18px 26px;max-width:1100px}
 .search{background:var(--soft);border:1px solid #f3dd6a;border-radius:10px;padding:14px 16px}
 .search label{font-weight:700;font-size:15px;display:block;margin-bottom:8px}
-.sbox{display:flex;max-width:560px;position:relative}
-.sbox input{flex:1;padding:9px 12px;font-size:16px;border:1px solid #d9c55a;border-radius:6px 0 0 6px;outline:none}
-.sbox button{background:var(--navy);color:var(--yel);border:0;color:#fff;width:46px;border-radius:0 6px 6px 0;cursor:pointer}
-.sug{position:absolute;top:42px;left:0;right:46px;background:#fff;border:1px solid var(--line);border-radius:6px;z-index:5;max-height:260px;overflow:auto;display:none;box-shadow:0 6px 18px #0002}
-.sug div{padding:7px 12px;cursor:pointer;font-size:14px}.sug div:hover,.sug div.on{background:var(--soft)}
-.msg{color:var(--red);font-size:14px;margin-top:8px}
+.sbox{display:flex;max-width:420px}
+.sbox input{flex:1;padding:10px 12px;font-size:17px;letter-spacing:1px;border:1px solid #d9c55a;border-radius:6px 0 0 6px;outline:none}
+.sbox input:focus{border-color:var(--ink)}
+.sbox button{background:var(--ink);border:0;width:52px;border-radius:0 6px 6px 0;cursor:pointer}
+.msg{color:var(--red);font-size:14px;margin-top:8px;min-height:18px}
 .who{display:flex;align-items:center;gap:16px;margin:18px 4px}
 .avatar{width:54px;height:54px;border-radius:50%;background:var(--yel);display:grid;place-items:center}
 .who h2{margin:0 0 4px;font-size:20px}.who small{color:var(--mut);font-size:13px}
 .badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;margin-left:10px;vertical-align:middle}
 .b-NO{background:#e3f4ea;color:var(--green)}.b-PROX{background:#fdf0d9;color:var(--amber)}.b-VENC{background:#fbe3e0;color:var(--red)}
 .cards{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
-.card.main{background:var(--navy);color:#fff;border:0;border-left:8px solid var(--yel);align-items:center}
+.cards.c3{grid-template-columns:1.35fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--yel);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.card.main{background:var(--ink);color:#fff;border:0;border-left:8px solid var(--yel);align-items:center}
 .card .lbl{font-size:14px;font-weight:600}.card .val{font-size:30px;font-weight:800;margin-top:4px}.card .val small{font-size:16px;font-weight:400;margin-left:4px}
-.card.main .val{font-size:44px;color:var(--yel)}.card.main .val small{color:#fff}.card .sub{font-size:12px;color:var(--mut);margin-top:2px}.card.main .sub{color:#c9c7bd}.card:not(.main){border-top:4px solid var(--yel)}
+.card.main .val{font-size:44px;color:var(--yel)}.card.main .val small{color:#fff}
+.card .sub{font-size:12px;color:var(--mut);margin-top:2px}.card.main .sub{color:#c9c7bd}
+.neg{color:var(--red)}.pos{color:var(--green)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:16px}
 .panel h3{margin:0 0 10px;font-size:16px}
-.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{background:var(--navy);color:var(--yel);font-weight:600;padding:7px 10px;text-align:center}
+th{background:var(--ink);color:var(--yel);font-weight:600;padding:7px 10px;text-align:center}
 td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center}td:first-child,th:first-child{text-align:left}
 tr.tot td{background:var(--soft);font-weight:800}
-.info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}.info b{color:var(--mut);font-weight:600}
-.alert{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:14px}
-.empty{color:var(--mut);text-align:center;padding:40px;font-size:15px}
+.info{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}.info b{color:var(--mut);font-weight:600}
+.alert{margin-top:14px;padding:10px 12px;border-radius:8px;font-size:14px}
+.empty{color:var(--mut);text-align:center;padding:50px 20px;font-size:15px}
+.bar{height:22px;background:#ece9df;border-radius:11px;overflow:hidden;margin:10px 0 6px}
+.bar div{height:100%;background:var(--yel);border-right:3px solid var(--ink);border-radius:11px 0 0 11px;min-width:0}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
 .foot{color:var(--mut);font-size:12px;margin-top:14px}
-@media(max-width:860px){aside{display:none}.cards{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:860px){.wrap{flex-direction:column}aside{width:auto;display:flex;padding:0}aside .nt,aside .tip{display:none}.nav{justify-content:center;border-left:0;border-bottom:4px solid transparent}.nav.on{border-bottom-color:var(--yel)}
+.cards,.cards.c3{grid-template-columns:1fr 1fr}.card.main{grid-column:1/-1}.grid2{grid-template-columns:1fr}header{padding:10px 14px}.brand span,.htitle{display:none}main{padding:14px}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><img src="data:image/png;base64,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" alt="tecnofil"><span>Portal del Colaborador</span></div>
-  <div class="hright"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mis Vacaciones</div>
+  <div class="htitle" id="htitle">Mis Vacaciones</div>
 </header>
 <div class="wrap">
 <aside>
-  <svg viewBox="0 0 140 130" width="138"><circle cx="105" cy="28" r="14" fill="#fff"/><path d="M98 120 C100 90 104 70 112 52" stroke="#1d1d1b" stroke-width="5" fill="none"/><path d="M112 52 q-22 -14 -40 2 M112 52 q-4 -24 -26 -26 M112 52 q16 -18 34 -8 M112 52 q22 0 26 20" stroke="#1d1d1b" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="10" y="40" width="70" height="62" rx="8" fill="#fff" stroke="#1d1d1b" stroke-width="4"/><rect x="10" y="40" width="70" height="16" rx="6" fill="#1d1d1b"/><g fill="#1d1d1b"><rect x="20" y="64" width="10" height="8"/><rect x="36" y="64" width="10" height="8"/><rect x="52" y="64" width="10" height="8"/><rect x="20" y="80" width="10" height="8"/><rect x="36" y="80" width="10" height="8"/></g><circle cx="74" cy="96" r="13" fill="#fff" stroke="#1d1d1b" stroke-width="4"/><path d="M68 96l4 4 8-8" stroke="#1d1d1b" stroke-width="4" fill="none"/></svg>
-  <div class="tip">ⓘ<br>Consulta tu saldo de vacaciones pendientes con tu código de trabajador.</div>
+  <div class="nt">Dashboards</div>
+  <button class="nav on" data-v="vac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Vacaciones</button>
+  <button class="nav" data-v="aho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10c0-3 3.5-5 8-5s8 2 8 5v4c0 2-1.5 3.5-3 4v2h-3v-1.5h-4V20H7v-2c-1.8-.8-3-2.2-3-4z"/><circle cx="15.5" cy="10.5" r="1"/><path d="M10 5.3V3.5h4"/></svg>Ahorro compartido</button>
+  <div class="tip">ⓘ Ingresa tu DNI para consultar tus vacaciones y tu ahorro compartido. Tu información es personal.</div>
 </aside>
 <main>
-  <div class="search">
-    <label for="q">Ingresa tu código de trabajador o tu nombre</label>
+  <form class="search" id="f">
+    <label for="q">Ingresa tu número de DNI</label>
     <div class="sbox">
-      <input id="q" autocomplete="off" placeholder="Ej.: 2766">
-      <button id="go" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffda05" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-      <div class="sug" id="sug"></div>
+      <input id="q" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Ej.: 12345678">
+      <button aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffda05" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     </div>
     <div class="msg" id="msg"></div>
-  </div>
-  <div id="out"><div class="empty">Escribe tu código y pulsa buscar para ver tu saldo de vacaciones.</div></div>
-  <div class="foot">Saldo al 31/10/2026 · Vacaciones gozadas de enero a noviembre 2026 · Fecha de corte del reporte: 30/11/2026</div>
+  </form>
+  <div id="out"><div class="empty">Escribe tu DNI y pulsa buscar.</div></div>
+  <div class="foot" id="foot"></div>
 </main>
 </div>
 <script src="data.js"></script>
 <script>
+{
 const $=id=>document.getElementById(id);
-const f2=v=>Number(v).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>String(s).toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase());
+const n0=v=>Math.round(Number(v)||0).toLocaleString('es-PE');
 const RG={'NO':['b-NO','Sin alerta de vencimiento'],'PROX A VENCER':['b-PROX','Próximas a vencer'],'VENCIDAS':['b-VENC','Vencidas']};
-function render(e){
-  const iy=+e.i.slice(6); let y=Math.max(e.py,iy);
-  const goz=e.gz.reduce((a,g)=>a+g[2],0);
-  const rows=[];
-  if(e.dc>0) rows.push([`${y-2} – ${y-1}`,'Días críticos (periodo más antiguo)',e.dc]);
-  if(e.dp>0) rows.push([`${y-1} – ${y}`,'Cumplido, pendiente de goce',e.dp]);
-  rows.push([`${y} – ${y+1}`,'En curso (días truncos)',e.tr]);
+let view='vac',cur=null;
+$('foot').textContent=`Saldo de vacaciones al 31/10/2026 · Vacaciones gozadas de enero a noviembre 2026 · Fecha de corte: ${META.corte}`;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function lookup(dni){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(dni),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(META.salt),iterations:META.iter},base,256);
+  const id=hex(await crypto.subtle.digest('SHA-256',bits)).slice(0,24);
+  const blob=DATA[id]; if(!blob) return null;
+  const raw=b64(blob),key=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function head(e,badge){
+  return `<div class="who"><div class="avatar"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+   <div><h2>${esc(cap(e.n))}${badge||''}</h2></div></div>`;
+}
+const ICAL='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18';
+function vac(e){
+  const y=e.py, goz=e.gz.reduce((a,g)=>a+g[2],0), tot=e.pe+e.tr;
   const rg=RG[e.rg]||['b-NO',e.rg];
+  const rows=[];
+  if(e.pe>0) rows.push(['Periodos cumplidos (hasta '+y+')','Pendiente de goce',e.pe]);
+  rows.push([`${y} – ${y+1}`,'En curso (días truncos)',e.tr]);
   let alert='';
   if(e.rg==='VENCIDAS') alert=`<div class="alert" style="background:#fbe3e0;color:#922b21">Tienes días de vacaciones vencidos. Coordina con tu líder para programarlos cuanto antes.</div>`;
-  else if(e.rg==='PROX A VENCER') alert=`<div class="alert" style="background:#fdf0d9;color:#9a6408">Tus días pendientes están por vencer. Prográmalos antes de <b>${esc(e.pr)}</b>.</div>`;
-  $('out').innerHTML=`
-  <div class="who"><div class="avatar"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
-   <div><h2>${esc(cap(e.n))}<span class="badge ${rg[0]}">${rg[1]}</span></h2>
-   <small>Código: ${esc(e.c)} &nbsp;|&nbsp; Área: ${esc(cap(e.a))} &nbsp;|&nbsp; ${esc(cap(e.g))}</small></div></div>
+  else if(e.rg==='PROX A VENCER') alert=`<div class="alert" style="background:#fdf0d9;color:#8a5a08">Tus días pendientes están por vencer.${e.pr?` Prográmalos antes de <b>${esc(e.pr)}</b>.`:''}</div>`;
+  return head(e,`<span class="badge ${rg[0]}">${rg[1]}</span>`)+`
   <div class="cards">
    <div class="card main"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffda05" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg>
-     <div><div class="lbl">Saldo total de vacaciones</div><div class="val">${f2(e.s)}<small>días</small></div><div class="sub">Al 31/10/2026</div></div></div>
-   <div class="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M12 13v5M9.5 15.5h5"/></svg>
-     <div><div class="lbl">Días pendientes</div><div class="val">${f2(e.dc+e.dp)}<small>días</small></div><div class="sub">Periodos ya cumplidos</div></div></div>
-   <div class="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/></svg>
-     <div><div class="lbl">Días truncos</div><div class="val">${f2(e.tr)}<small>días</small></div><div class="sub">Periodo en curso</div></div></div>
-   <div class="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8.5 15l2.5 2.5 4.5-4.5"/></svg>
-     <div><div class="lbl">Días gozados 2026</div><div class="val">${Number.isInteger(goz)?goz:f2(goz)}<small>días</small></div><div class="sub">Enero a noviembre</div></div></div>
-  </div>
-  ${alert}
+     <div><div class="lbl">Saldo total de vacaciones</div><div class="val">${n0(tot)}<small>días</small></div><div class="sub">Al 31/10/2026</div></div></div>
+   <div class="card">${ICAL}M12 13v5M9.5 15.5h5"/></svg><div><div class="lbl">Días pendientes</div><div class="val">${n0(e.pe)}<small>días</small></div><div class="sub">Periodos ya cumplidos</div></div></div>
+   <div class="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/></svg><div><div class="lbl">Días truncos</div><div class="val">${n0(e.tr)}<small>días</small></div><div class="sub">Periodo en curso</div></div></div>
+   <div class="card">${ICAL}M8.5 15l2.5 2.5 4.5-4.5"/></svg><div><div class="lbl">Días gozados 2026</div><div class="val">${n0(goz)}<small>días</small></div><div class="sub">Enero a noviembre</div></div></div>
+  </div>${alert}
   <div class="grid2">
    <div class="panel"><h3>Detalle por periodo</h3>
-    <table><tr><th>Periodo</th><th>Situación</th><th>Días pendientes</th></tr>
-    ${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${f2(r[2])}</td></tr>`).join('')}
-    <tr class="tot"><td>Total</td><td></td><td>${f2(e.s)}</td></tr></table>
+    <table><tr><th>Periodo</th><th>Situación</th><th>Días</th></tr>
+    ${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${n0(r[2])}</td></tr>`).join('')}
+    <tr class="tot"><td>Total</td><td></td><td>${n0(tot)}</td></tr></table>
     <h3 style="margin-top:16px">Vacaciones gozadas en 2026</h3>
-    ${e.gz.length?`<table><tr><th>Desde</th><th>Hasta</th><th>Días</th></tr>${e.gz.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td></td><td>${goz}</td></tr></table>`:'<div class="sub" style="color:var(--mut)">No registra vacaciones gozadas en 2026.</div>'}
+    ${e.gz.length?`<table><tr><th>Desde</th><th>Hasta</th><th>Días</th></tr>${e.gz.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td>${n0(g[2])}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td></td><td>${n0(goz)}</td></tr></table>`:'<div class="sub" style="color:var(--mut)">No registra vacaciones gozadas en 2026.</div>'}
    </div>
    <div class="panel"><h3>Mis datos</h3>
-    <div class="info"><b>Cargo</b><span>${esc(cap(e.cg))}</span><b>Líder</b><span>${esc(cap(e.l||'—'))}</span><b>Tipo</b><span>${esc(cap(e.t))}</span>
-    <b>Gerencia</b><span>${esc(cap(e.g))}</span><b>Área</b><span>${esc(cap(e.a))}</span><b>Fecha de ingreso</b><span>${e.i}</span>
-    <b>Programar antes de</b><span>${e.pr?esc(e.pr):'—'}</span></div>
+    <div class="info"><b>Fecha de ingreso</b><span>${esc(e.i)}</span></div>
    </div>
   </div>`;
 }
-function find(v){v=v.trim();if(!v)return null;const up=v.toUpperCase();
-  return DATA.find(e=>e.c===v.replace(/^0+/,'')||e.c===v)||DATA.find(e=>e.n===up)||null}
-function search(){const v=$('q').value;$('sug').style.display='none';const e=find(v);
-  if(e){$('msg').textContent='';render(e)}else{$('msg').textContent=v.trim()?'No se encontró ese código. Revísalo e inténtalo de nuevo.':'Ingresa tu código.'}}
-$('go').onclick=search;
-$('q').addEventListener('keydown',ev=>{if(ev.key==='Enter')search()});
-$('q').addEventListener('input',()=>{const v=$('q').value.trim().toUpperCase();const s=$('sug');
-  if(v.length<2){s.style.display='none';return}
-  const m=DATA.filter(e=>e.c.startsWith(v)||e.n.includes(v)).slice(0,8);
-  s.innerHTML=m.map(e=>`<div data-c="${e.c}">${e.c} · ${esc(cap(e.n))}</div>`).join('');s.style.display=m.length?'block':'none'});
-$('sug').addEventListener('click',ev=>{const c=ev.target.dataset.c;if(c){$('q').value=c;search()}});
-document.addEventListener('click',ev=>{if(!ev.target.closest('.sbox'))$('sug').style.display='none'});
+function aho(e){
+  const pct=e.ap>0?Math.min(100,Math.round(e.aa/e.ap*100)):(e.aa>0?100:0);
+  const yrs=Math.floor(e.ts), mes=Math.round((e.ts-yrs)*12);
+  const tsTxt=`${yrs} año${yrs===1?'':'s'}${mes?` y ${mes} mes${mes===1?'':'es'}`:''}`;
+  return head(e)+`
+  <div class="cards c3">
+   <div class="card main"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffda05" stroke-width="1.6"><path d="M4 10c0-3 3.5-5 8-5s8 2 8 5v4c0 2-1.5 3.5-3 4v2h-3v-1.5h-4V20H7v-2c-1.8-.8-3-2.2-3-4z"/><circle cx="15.5" cy="10.5" r="1"/></svg>
+     <div><div class="lbl">Ahorro compartido actual</div><div class="val">${n0(e.aa)}</div><div class="sub">Lo que tienes hoy</div></div></div>
+   <div class="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2"><path d="M4 18l5-6 4 3 7-8"/><path d="M15 7h5v5"/></svg>
+     <div><div class="lbl">Lo que podría ser</div><div class="val">${n0(e.ap)}</div><div class="sub">Según tu tiempo de servicio</div></div></div>
+  </div>
+  <div class="grid2">
+   <div class="panel"><h3>Avance de tu ahorro compartido</h3>
+    <div class="bar"><div style="width:${pct}%"></div></div>
+    <div class="legend"><span>Actual: <b>${n0(e.aa)}</b></span><span><b>${pct}%</b> de lo que podría ser</span><span>Máximo: <b>${n0(e.ap)}</b></span></div>
+    <table style="margin-top:16px"><tr><th>Concepto</th><th>Monto</th></tr>
+     <tr><td>Ahorro compartido actual</td><td>${n0(e.aa)}</td></tr>
+     <tr><td>Ahorro compartido de lo que podría ser</td><td>${n0(e.ap)}</td></tr></table>
+   </div>
+   <div class="panel"><h3>Mis datos</h3>
+    <div class="info"><b>Fecha de ingreso al grupo</b><span>${esc(e.ig||'—')}</span><b>Tiempo de servicio</b><span>${tsTxt}</span></div>
+   </div>
+  </div>`;
+}
+function render(){
+  $('htitle').textContent=view==='vac'?'Mis Vacaciones':'Mi Ahorro Compartido';
+  document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  if(cur) $('out').innerHTML=view==='vac'?vac(cur):aho(cur);
+}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;render()}));
+$('f').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const dni=$('q').value.replace(/\s/g,'').toUpperCase();
+  if(!/^[0-9A-Z]{8,12}$/.test(dni)){$('msg').textContent='Ingresa un DNI válido (8 dígitos).';return}
+  $('msg').textContent='Buscando…';
+  try{cur=await lookup(dni)}catch(err){cur=null}
+  if(!cur){$('msg').textContent='No encontramos ese DNI. Revísalo o consulta con Gestión de Personas.';$('out').innerHTML='<div class="empty">Escribe tu DNI y pulsa buscar.</div>';return}
+  $('msg').textContent='';render();
+});
+$('q').addEventListener('input',()=>{$('q').value=$('q').value.replace(/[^0-9A-Za-z]/g,'')});
+}
 </script>
 </body>
 </html>

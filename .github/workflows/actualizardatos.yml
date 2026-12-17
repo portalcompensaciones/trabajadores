@@ -1,0 +1,59 @@
+name: Actualizar datos y publicar
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # todos los días 6:17 a.m. hora de Lima (11:17 UTC)
+  workflow_dispatch:         # botón "Run workflow" para actualizar al momento
+  push:
+    branches: [main]         # publica también cuando subes index.html a mano
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar Python
+        if: github.event_name != 'push'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Descargar Excel de SharePoint y generar data.js
+        if: github.event_name != 'push'
+        env:
+          SP_LINK: ${{ secrets.SP_LINK }}
+        run: |
+          pip install --quiet openpyxl cryptography requests
+          python scripts/descargar_sharepoint.py "$RUNNER_TEMP/vacaciones.xlsx"
+          python scripts/build_data.py "$RUNNER_TEMP/vacaciones.xlsx" data.js
+
+      - name: Guardar data.js en el repositorio (solo si cambió)
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "actualizador-vacaciones"
+          git config user.email "actions@users.noreply.github.com"
+          git add data.js data.version
+          if git diff --cached --quiet; then echo "Sin cambios"; else git commit -m "Datos actualizados desde SharePoint $(date -u +%F)" && git push; fi
+
+      - name: Preparar sitio
+        run: mkdir _site && cp index.html data.js _site/ && (cp *.pdf _site/ 2>/dev/null || true)
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

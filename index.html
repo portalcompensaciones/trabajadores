@@ -53,7 +53,8 @@ tr.tot td{background:var(--soft);font-weight:800}
 .bar div{height:100%;background:var(--yel);border-right:3px solid var(--ink);border-radius:11px 0 0 11px;min-width:0}
 .legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
 .foot{color:var(--mut);font-size:12px;margin-top:14px}
-.contact{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:10px;padding:12px 16px;color:var(--ink);font-size:14px;line-height:1.5}.contact p{margin:0 0 6px}.contact ol,.contact ul{margin:0;padding-left:22px}.contact li{margin:3px 0}.guia{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--ink);background:var(--yel);padding:2px 10px;border-radius:6px;text-decoration:none;white-space:nowrap}.guia:hover{background:#ffe54d;text-decoration:underline}
+.contact{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:10px;padding:12px 16px;color:var(--ink);font-size:14px;line-height:1.5}.contact p{margin:0 0 6px}.lvl{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.lvl h3{margin:0 0 8px;font-size:15px}.lvleg{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.lvbar{height:16px;background:#ece9df;border-radius:8px;overflow:hidden;margin:6px 0 8px}.lvbar div{height:100%;background:var(--yel);border-right:3px solid var(--ink);border-radius:8px 0 0 8px}.lvt{margin:0;font-size:13.5px;line-height:1.45}
+.contact ol,.contact ul{margin:0;padding-left:22px}.contact li{margin:3px 0}.guia{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--ink);background:var(--yel);padding:2px 10px;border-radius:6px;text-decoration:none;white-space:nowrap}.guia:hover{background:#ffe54d;text-decoration:underline}
 @media(max-width:860px){.wrap{flex-direction:column}aside{width:auto;display:flex;padding:0}aside .nt,aside .tip{display:none}.nav{justify-content:center;border-left:0;border-bottom:4px solid transparent}.nav.on{border-bottom-color:var(--yel)}
 .cards,.cards.c3{grid-template-columns:1fr 1fr}.card.main{grid-column:1/-1}.grid2{grid-template-columns:1fr}header{padding:10px 14px}.brand span,.htitle{display:none}main{padding:14px}}
 </style>
@@ -148,6 +149,21 @@ function vac(e){
    </div>
   </div>`;
 }
+// Niveles de ahorro compartido según tiempo de servicio (años en que se pasa a cada monto).
+// Tomados de tu Excel: 0 hasta 4.5 años, 25 desde 4.5, 50 desde 9.5, 75 desde 14.5, 100 desde 19.5, 125 desde 24.5.
+const NIVELES=[{d:0,m:0},{d:4.5,m:25},{d:9.5,m:50},{d:14.5,m:75},{d:19.5,m:100},{d:24.5,m:125}];
+const durTxt=y=>{let m=Math.max(1,Math.ceil(y*12-0.0001));const a=Math.floor(m/12);m%=12;return [a?`${a} año${a===1?'':'s'}`:'',m?`${m} mes${m===1?'':'es'}`:''].filter(Boolean).join(' y ')};
+function nivel(e){
+  const ts=Number(e.ts)||0; let k=0; NIVELES.forEach((n,j)=>{if(ts>=n.d)k=j});
+  const cur=NIVELES[k], nx=NIVELES[k+1];
+  if(!nx) return `<div class="lvl"><h3>Tu nivel de ahorro compartido</h3><div class="lvbar"><div style="width:100%"></div></div>
+    <p class="lvt"><b>¡Ya alcanzaste el nivel máximo (${n0(cur.m)})!</b></p></div>`;
+  const p=Math.max(0,Math.min(100,(ts-cur.d)/(nx.d-cur.d)*100)), falta=nx.d-ts;
+  return `<div class="lvl"><h3>Tu próximo nivel</h3>
+    <div class="lvleg"><span>Nivel actual: <b>${n0(cur.m)}</b></span><span>Siguiente: <b>${n0(nx.m)}</b></span></div>
+    <div class="lvbar"><div style="width:${p.toFixed(0)}%"></div></div>
+    <p class="lvt">Te faltan <b>${durTxt(falta)}</b> de servicio para llegar al siguiente nivel.</p></div>`;
+}
 function aho(e){
   const pct=e.ap>0?Math.min(100,Math.round(e.aa/e.ap*100)):(e.aa>0?100:0);
   const yrs=Math.floor(e.ts), mes=Math.round((e.ts-yrs)*12);
@@ -169,6 +185,7 @@ function aho(e){
    </div>
    <div class="panel"><h3>Mis datos</h3>
     <div class="info"><b>Fecha de ingreso al grupo</b><span>${esc(e.ig||'—')}</span><b>Tiempo de servicio</b><span>${tsTxt}</span></div>
+    ${nivel(e)}
    </div>
   </div>`;
 }

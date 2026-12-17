@@ -54,6 +54,7 @@ tr.tot td{background:var(--soft);font-weight:800}
 .legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
 .foot{color:var(--mut);font-size:12px;margin-top:14px}
 .contact{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:10px;padding:12px 16px;color:var(--ink);font-size:14px;line-height:1.5}.contact p{margin:0 0 6px}.lvl{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.lvl h3{margin:0 0 8px;font-size:15px}.lvleg{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.lvbar{height:16px;background:#ece9df;border-radius:8px;overflow:hidden;margin:6px 0 8px}.lvbar div{height:100%;background:var(--yel);border-right:3px solid var(--ink);border-radius:8px 0 0 8px}.lvt{margin:0;font-size:13.5px;line-height:1.45}
+.niv td:last-child,.niv th:last-child{text-align:center;width:160px}.niv tr.mine td{background:var(--soft);font-weight:700}.tu{display:inline-block;background:var(--ink);color:var(--yel);font-size:11px;padding:1px 8px;border-radius:9px;margin-left:8px;vertical-align:middle}
 .contact ol,.contact ul{margin:0;padding-left:22px}.contact li{margin:3px 0}.guia{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--ink);background:var(--yel);padding:2px 10px;border-radius:6px;text-decoration:none;white-space:nowrap}.guia:hover{background:#ffe54d;text-decoration:underline}
 @media(max-width:860px){.wrap{flex-direction:column}aside{width:auto;display:flex;padding:0}aside .nt,aside .tip{display:none}.nav{justify-content:center;border-left:0;border-bottom:4px solid transparent}.nav.on{border-bottom-color:var(--yel)}
 .cards,.cards.c3{grid-template-columns:1fr 1fr}.card.main{grid-column:1/-1}.grid2{grid-template-columns:1fr}header{padding:10px 14px}.brand span,.htitle{display:none}main{padding:14px}}
@@ -149,20 +150,28 @@ function vac(e){
    </div>
   </div>`;
 }
-// Niveles de ahorro compartido según tiempo de servicio (años en que se pasa a cada monto).
-// Tomados de tu Excel: 0 hasta 4.5 años, 25 desde 4.5, 50 desde 9.5, 75 desde 14.5, 100 desde 19.5, 125 desde 24.5.
-const NIVELES=[{d:0,m:0},{d:4.5,m:25},{d:9.5,m:50},{d:14.5,m:75},{d:19.5,m:100},{d:24.5,m:125}];
+// Niveles de ahorro compartido (política de la empresa): años de servicio y monto mensual en soles.
+const NIVELES=[{d:0,h:5,m:0,t:'Menos de 5 años'},{d:5,h:10,m:25,t:'5 a 9 años'},{d:10,h:15,m:50,t:'10 a 14 años'},{d:15,h:20,m:75,t:'15 a 19 años'},{d:20,h:25,m:100,t:'20 a 24 años'},{d:25,h:null,m:125,t:'25 a más años'}];
+const sol=v=>'S/ '+Math.round(Number(v)||0).toLocaleString('es-PE');
 const durTxt=y=>{let m=Math.max(1,Math.ceil(y*12-0.0001));const a=Math.floor(m/12);m%=12;return [a?`${a} año${a===1?'':'s'}`:'',m?`${m} mes${m===1?'':'es'}`:''].filter(Boolean).join(' y ')};
+// el nivel actual sale del monto "lo que podría ser" del Excel
+const nivIdx=e=>{let k=NIVELES.findIndex(n=>n.m===Number(e.ap));if(k<0){k=0;NIVELES.forEach((n,j)=>{if((Number(e.ts)||0)>=n.d)k=j})}return k};
 function nivel(e){
-  const ts=Number(e.ts)||0; let k=0; NIVELES.forEach((n,j)=>{if(ts>=n.d)k=j});
-  const cur=NIVELES[k], nx=NIVELES[k+1];
+  const ts=Number(e.ts)||0, k=nivIdx(e), cur=NIVELES[k], nx=NIVELES[k+1];
   if(!nx) return `<div class="lvl"><h3>Tu nivel de ahorro compartido</h3><div class="lvbar"><div style="width:100%"></div></div>
-    <p class="lvt"><b>¡Ya alcanzaste el nivel máximo (${n0(cur.m)})!</b></p></div>`;
+    <p class="lvt"><b>¡Ya alcanzaste el nivel máximo (${sol(cur.m)})!</b></p></div>`;
   const p=Math.max(0,Math.min(100,(ts-cur.d)/(nx.d-cur.d)*100)), falta=nx.d-ts;
   return `<div class="lvl"><h3>Tu próximo nivel</h3>
-    <div class="lvleg"><span>Nivel actual: <b>${n0(cur.m)}</b></span><span>Siguiente: <b>${n0(nx.m)}</b></span></div>
+    <div class="lvleg"><span>Nivel actual: <b>${sol(cur.m)}</b></span><span>Siguiente: <b>${sol(nx.m)}</b></span></div>
     <div class="lvbar"><div style="width:${p.toFixed(0)}%"></div></div>
-    <p class="lvt">Te faltan <b>${durTxt(falta)}</b> de servicio para llegar al siguiente nivel.</p></div>`;
+    <p class="lvt">${falta>0?`Te faltan <b>${durTxt(falta)}</b> de servicio para llegar al siguiente nivel.`:`Ya cumples el tiempo para el siguiente nivel.`}</p></div>`;
+}
+function tablaNiveles(e){
+  const k=nivIdx(e);
+  return `<div class="panel"><h3>Niveles de ahorro compartido</h3>
+   <table class="niv"><tr><th>Ahorro compartido</th><th>Mensual S/</th></tr>
+   ${NIVELES.slice(1).map((n,j)=>`<tr${j+1===k?' class="mine"':''}><td>Ahorro compartido (${n.t})${j+1===k?' <span class="tu">Tu nivel</span>':''}</td><td>${sol(n.m)}</td></tr>`).join('')}
+   </table></div>`;
 }
 function aho(e){
   const pct=e.ap>0?Math.min(100,Math.round(e.aa/e.ap*100)):(e.aa>0?100:0);
@@ -171,23 +180,24 @@ function aho(e){
   return head(e)+`
   <div class="cards c3">
    <div class="card main"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffda05" stroke-width="1.6"><path d="M4 10c0-3 3.5-5 8-5s8 2 8 5v4c0 2-1.5 3.5-3 4v2h-3v-1.5h-4V20H7v-2c-1.8-.8-3-2.2-3-4z"/><circle cx="15.5" cy="10.5" r="1"/></svg>
-     <div><div class="lbl">Ahorro compartido actual</div><div class="sub">Actualmente, tu ahorro compartido mensual es de:</div><div class="val">${n0(e.aa)}</div></div></div>
+     <div><div class="lbl">Ahorro compartido actual</div><div class="sub">Actualmente, tu ahorro compartido mensual es de:</div><div class="val">${sol(e.aa)}</div></div></div>
    <div class="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2"><path d="M4 18l5-6 4 3 7-8"/><path d="M15 7h5v5"/></svg>
-     <div><div class="lbl">Lo que podría ser</div><div class="val">${n0(e.ap)}</div><div class="sub">Según tu tiempo de servicio</div></div></div>
+     <div><div class="lbl">Lo que podría ser</div><div class="val">${sol(e.ap)}</div><div class="sub">Según tu tiempo de servicio</div></div></div>
   </div>
   <div class="grid2">
    <div class="panel"><h3>Avance de tu ahorro compartido</h3>
     <div class="bar"><div style="width:${pct}%"></div></div>
-    <div class="legend"><span>Actual: <b>${n0(e.aa)}</b></span><span><b>${pct}%</b> de lo que podría ser</span><span>Máximo: <b>${n0(e.ap)}</b></span></div>
-    <table style="margin-top:16px"><tr><th>Concepto</th><th>Monto</th></tr>
-     <tr><td>Ahorro compartido actual</td><td>${n0(e.aa)}</td></tr>
-     <tr><td>Ahorro compartido de lo que podría ser</td><td>${n0(e.ap)}</td></tr></table>
+    <div class="legend"><span>Actual: <b>${sol(e.aa)}</b></span><span><b>${pct}%</b> de lo que podría ser</span><span>Máximo: <b>${sol(e.ap)}</b></span></div>
+    <table style="margin-top:16px"><tr><th>Concepto</th><th>Monto mensual</th></tr>
+     <tr><td>Ahorro compartido actual</td><td>${sol(e.aa)}</td></tr>
+     <tr><td>Ahorro compartido de lo que podría ser</td><td>${sol(e.ap)}</td></tr></table>
    </div>
    <div class="panel"><h3>Mis datos</h3>
     <div class="info"><b>Fecha de ingreso al grupo</b><span>${esc(e.ig||'—')}</span><b>Tiempo de servicio</b><span>${tsTxt}</span></div>
     ${nivel(e)}
    </div>
-  </div>`;
+  </div>
+  ${tablaNiveles(e)}`;
 }
 function render(){
   $('htitle').textContent=view==='vac'?'Mis Vacaciones':'Mi Ahorro Compartido';

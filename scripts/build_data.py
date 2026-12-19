@@ -7,6 +7,25 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 ITER = 60000
 MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
 
+
+ERRORES_FORMULA = []
+def num(v, col='', cod=''):
+    """Valor numérico de una celda (también si viene de una fórmula). Si la fórmula dio error (#N/A, #¡DIV/0!...)
+    o texto, se anota para detener la actualización con un mensaje claro (no se publica un 0 falso)."""
+    if v is None or v == '': return 0
+    if isinstance(v, bool): return int(v)
+    if isinstance(v, (int, float)): return v
+    try: return float(str(v).replace(',', '.').strip())
+    except ValueError:
+        ERRORES_FORMULA.append(f'Código {cod} · columna {col} · valor {v}'); return 0
+
+def fallar_si_errores():
+    """Si alguna celda de números tiene error de fórmula o texto, se detiene SIN publicar (la página queda con los datos anteriores)."""
+    if ERRORES_FORMULA:
+        sys.exit(f'ERROR: {len(ERRORES_FORMULA)} celda(s) del Excel tienen error de fórmula o texto donde debería haber un número. '
+                 'Corrígelas y vuelve a ejecutar. No se publicó nada; la página sigue con los datos anteriores.\n  '
+                 + '\n  '.join(ERRORES_FORMULA[:40]) + ('\n  ...' if len(ERRORES_FORMULA) > 40 else ''))
+
 def main(src, out):
     wb = openpyxl.load_workbook(src, data_only=True)
     d = wb['DETALLE']
@@ -38,7 +57,7 @@ def main(src, out):
         dni = str(v).strip().upper()
         if isinstance(v, (int, float)): dni = str(int(v)).zfill(8)
         cod = str(r[C['CODIGO']]).strip()
-        g = lambda k: r[C[k]] or 0
+        g = lambda k: num(r[C[k]], k, r[C['CODIGO']])
         ing = r[C['FECHA INGRESO']]
         ing = ing.date() if isinstance(ing, dt.datetime) else cut
         y = cut.year if (cut.month, cut.day) >= (ing.month, ing.day) else cut.year - 1
@@ -49,6 +68,7 @@ def main(src, out):
             pe=round(g('DIAS CRITICOS') + g('DIAS PNDTS')), tr=round(g('DIAS TRUNCOS')), gz=goz.get(cod, []),
             ig=fig.strftime('%d/%m/%Y') if isinstance(fig, dt.datetime) else '', ts=round(g('TIEMPO DE SERVICIO'), 2),
             ap=g('AHORRO COMPARTIDO DE LO QUE PODRA SER'), aa=g('AHORRO COMPARTIDO ACTUAL'))
+    fallar_si_errores()
     gy = max(fechas).year if fechas else cut.year
     fy = [f for f in fechas if f.year == gy]
     meta = dict(iter=ITER, n=len(plain), saldo=cut.strftime('%d/%m/%Y'),
